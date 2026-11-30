@@ -1,6 +1,6 @@
 {
-  "effectiveDate": "2026-11-27",
-  "lastVerified": "2026-11-29",
+  "effectiveDate": "2026-11-30",
+  "lastVerified": "2026-11-30",
   "currency": "ZWG",
   "reaLevyPct": 6,
   "bandsNote": "inclLevyZwg values are as published by the source (mixed rounding in the 4th decimal), not recomputed from baseZwg x 1.06 — do not 'fix' them here.",
@@ -15,48 +15,48 @@
       "from": 1,
       "to": 50,
       "label": "First 50 units",
-      "baseZwg": 2.1105,
-      "inclLevyZwg": 2.2371,
+      "baseZwg": 2.1111,
+      "inclLevyZwg": 2.2378,
       "usdApprox": 0.08
     },
     {
       "from": 51,
       "to": 100,
       "label": "51 – 100 units",
-      "baseZwg": 2.3742,
-      "inclLevyZwg": 2.5167,
+      "baseZwg": 2.3751,
+      "inclLevyZwg": 2.5176,
       "usdApprox": 0.09
     },
     {
       "from": 101,
       "to": 200,
       "label": "101 – 200 units",
-      "baseZwg": 4.2208,
-      "inclLevyZwg": 4.4741,
+      "baseZwg": 4.2224,
+      "inclLevyZwg": 4.4757,
       "usdApprox": 0.16
     },
     {
       "from": 201,
       "to": 300,
       "label": "201 – 300 units",
-      "baseZwg": 6.0675,
-      "inclLevyZwg": 6.4316,
+      "baseZwg": 6.0696,
+      "inclLevyZwg": 6.4338,
       "usdApprox": 0.23
     },
     {
       "from": 301,
       "to": 400,
       "label": "301 – 400 units",
-      "baseZwg": 6.5952,
-      "inclLevyZwg": 6.9909,
+      "baseZwg": 6.5975,
+      "inclLevyZwg": 6.9933,
       "usdApprox": 0.25
     },
     {
       "from": 401,
       "to": null,
       "label": "Above 400 units",
-      "baseZwg": 6.859,
-      "inclLevyZwg": 7.2705,
+      "baseZwg": 6.8613,
+      "inclLevyZwg": 7.273,
       "usdApprox": 0.26
     }
   ]
