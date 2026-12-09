@@ -1,11 +1,11 @@
 {
-  "effectiveDate": "2026-12-08",
-  "lastVerified": "2026-12-08",
+  "effectiveDate": "2026-12-09",
+  "lastVerified": "2026-12-09",
   "currency": "ZWG",
   "reaLevyPct": 6,
   "bandsNote": "inclLevyZwg values are as published by the source (mixed rounding in the 4th decimal), not recomputed from baseZwg x 1.06 — do not 'fix' them here.",
   "monthlyQuotaKwh": 400,
-  "zwgPerUsdApprox": 28.2,
+  "zwgPerUsdApprox": 28.1,
   "sources": [
     "https://zimpricecheck.com/price-updates/zesa-tariffs/",
     "https://magetsi.co.zw/zesa-tariffs"
@@ -15,48 +15,48 @@
       "from": 1,
       "to": 50,
       "label": "First 50 units",
-      "baseZwg": 2.1247,
-      "inclLevyZwg": 2.2522,
+      "baseZwg": 2.1175,
+      "inclLevyZwg": 2.2445,
       "usdApprox": 0.08
     },
     {
       "from": 51,
       "to": 100,
       "label": "51 – 100 units",
-      "baseZwg": 2.3904,
-      "inclLevyZwg": 2.5338,
+      "baseZwg": 2.3822,
+      "inclLevyZwg": 2.5251,
       "usdApprox": 0.09
     },
     {
       "from": 101,
       "to": 200,
       "label": "101 – 200 units",
-      "baseZwg": 4.2495,
-      "inclLevyZwg": 4.5045,
+      "baseZwg": 4.2349,
+      "inclLevyZwg": 4.489,
       "usdApprox": 0.16
     },
     {
       "from": 201,
       "to": 300,
       "label": "201 – 300 units",
-      "baseZwg": 6.1087,
-      "inclLevyZwg": 6.4752,
+      "baseZwg": 6.0877,
+      "inclLevyZwg": 6.453,
       "usdApprox": 0.23
     },
     {
       "from": 301,
       "to": 400,
       "label": "301 – 400 units",
-      "baseZwg": 6.6398,
-      "inclLevyZwg": 7.0382,
+      "baseZwg": 6.6171,
+      "inclLevyZwg": 7.0141,
       "usdApprox": 0.25
     },
     {
       "from": 401,
       "to": null,
       "label": "Above 400 units",
-      "baseZwg": 6.9055,
-      "inclLevyZwg": 7.3198,
+      "baseZwg": 6.8818,
+      "inclLevyZwg": 7.2947,
       "usdApprox": 0.26
     }
   ]
