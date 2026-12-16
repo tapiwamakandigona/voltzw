@@ -15,48 +15,48 @@
       "from": 1,
       "to": 50,
       "label": "First 50 units",
-      "baseZwg": 2.1131,
-      "inclLevyZwg": 2.2399,
+      "baseZwg": 2.1116,
+      "inclLevyZwg": 2.2383,
       "usdApprox": 0.08
     },
     {
       "from": 51,
       "to": 100,
       "label": "51 – 100 units",
-      "baseZwg": 2.3772,
-      "inclLevyZwg": 2.5198,
+      "baseZwg": 2.3756,
+      "inclLevyZwg": 2.5181,
       "usdApprox": 0.09
     },
     {
       "from": 101,
       "to": 200,
       "label": "101 – 200 units",
-      "baseZwg": 4.2261,
-      "inclLevyZwg": 4.4797,
+      "baseZwg": 4.2232,
+      "inclLevyZwg": 4.4766,
       "usdApprox": 0.16
     },
     {
       "from": 201,
       "to": 300,
       "label": "201 – 300 units",
-      "baseZwg": 6.0751,
-      "inclLevyZwg": 6.4396,
+      "baseZwg": 6.0708,
+      "inclLevyZwg": 6.4351,
       "usdApprox": 0.23
     },
     {
       "from": 301,
       "to": 400,
       "label": "301 – 400 units",
-      "baseZwg": 6.6034,
-      "inclLevyZwg": 6.9996,
+      "baseZwg": 6.5988,
+      "inclLevyZwg": 6.9947,
       "usdApprox": 0.25
     },
     {
       "from": 401,
       "to": null,
       "label": "Above 400 units",
-      "baseZwg": 6.8675,
-      "inclLevyZwg": 7.2795,
+      "baseZwg": 6.8627,
+      "inclLevyZwg": 7.2745,
       "usdApprox": 0.26
     }
   ]
