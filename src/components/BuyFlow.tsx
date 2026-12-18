@@ -178,19 +178,26 @@ export default function BuyFlow() {
     }
 
     if (PAYMENT_MODE !== "paynow") {
-      // Launch gate: capture interest (fire-and-forget) and show the coming-soon state.
-      api("/waitlist", {
-        method: "POST",
-        body: JSON.stringify({
-          meter: meter.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          currency,
-          amount: amt,
-        }),
-      }).catch(() => { /* never block the UI on the waitlist */ });
-      track("join_waitlist", { denomination: currency });
-      setStep("waitlisted");
+      // Confirm receipt before telling the visitor their launch request was saved.
+      setBusy(true);
+      try {
+        await api("/waitlist", {
+          method: "POST",
+          body: JSON.stringify({
+            meter: meter.trim(),
+            phone: phone.trim(),
+            email: email.trim(),
+            currency,
+            amount: amt,
+          }),
+        });
+        track("join_waitlist", { denomination: currency });
+        setStep("waitlisted");
+      } catch {
+        setError("We could not save your launch request. Please try again later. No request has been confirmed.");
+      } finally {
+        setBusy(false);
+      }
       return;
     }
 
@@ -221,10 +228,32 @@ export default function BuyFlow() {
     }
   }
 
-  // coming_soon is NOT a dead end: meter verification is live, and the same
-  // form doubles as the launch-list funnel — startPayment posts /waitlist and
-  // shows the waitlisted state whenever the mode isn't a live one. The home
-  // page promises "check your meter right now"; this keeps that promise.
+  // Do not collect a meter number or promise a launch request when the
+  // backend cannot receive either. The free tools remain fully usable.
+  if (health.loading || !health.available) {
+    return (
+      <div role="status" className="rounded-xl border border-line bg-card p-6 shadow-sm sm:p-8">
+        <p className="font-display text-lg font-semibold">
+          {health.loading ? "Checking service availability…" : "Meter checks and purchases are unavailable"}
+        </p>
+        {!health.loading && (
+          <>
+            <p className="mt-3 text-sm leading-relaxed text-dim">
+              We cannot verify meters, take payments or save launch requests right now.
+              Do not send money. If you already paid, keep your purchase reference and
+              contact support — do not pay again.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+              <Link href="/" className="text-volt-deep underline">Use the free calculator</Link>
+              <Link href="/retrieve-zesa-token/" className="text-volt-deep underline">Retrieve a lost token</Link>
+              <a href="mailto:silentics.org@gmail.com" className="text-volt-deep underline">Contact support</a>
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-xl border border-line bg-card shadow-sm">
       {!health.loading && !purchasable && (

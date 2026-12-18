@@ -33,6 +33,7 @@ export default function TokenStatus() {
   const [state, setState] = useState<StatusResp | null>(null);
   const [noRef, setNoRef] = useState(false);
   const [notFound, setNotFound] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [copied, setCopied] = useState(false);
   const [ref, setRef] = useState<string | null>(null);
@@ -55,17 +56,18 @@ export default function TokenStatus() {
     async function poll() {
       if (stop) return;
       if (!API) {
-        setNotFound(true);
+        setUnavailable(true);
         return;
       }
       tries.current += 1;
       try {
         const res = await fetch(`${API}/status?ref=${encodeURIComponent(orderRef!)}`);
         if (res.status === 404) { setNotFound(true); return; }
+        if (!res.ok) { setUnavailable(true); return; }
         const data = (await res.json()) as StatusResp;
         setState(data);
         if (data.status === "delivered" || data.status === "vend_failed" || data.status === "cancelled") return;
-      } catch { /* retry */ }
+      } catch { setUnavailable(true); return; }
       if (tries.current < 60) setTimeout(poll, 5000);
       else setTimedOut(true);
     }
@@ -89,6 +91,27 @@ export default function TokenStatus() {
         <p className="mt-2 text-sm text-dim">
           Start a purchase from the <Link href="/buy/" className="text-volt-deep underline">buy page</Link>.
         </p>
+      </div>
+    );
+  }
+
+  if (unavailable) {
+    return (
+      <div role="status" className="rounded-xl border border-line bg-card p-8 text-center">
+        <p className="font-display text-lg font-semibold">Purchase status is unavailable</p>
+        <p className="mt-2 text-sm text-dim">
+          We cannot check your purchase right now. This does not mean your payment failed.
+          Keep your reference and do not pay again.
+        </p>
+        {ref && <p className="mt-3 break-all font-mono text-sm">Reference: {ref}</p>}
+        <p className="mt-3 text-sm">
+          <a href={supportHref(ref)} className="font-medium text-volt-deep underline">
+            Contact support with this reference
+          </a>
+        </p>
+        <button onClick={() => window.location.reload()} className="mt-5 rounded-lg bg-ink px-6 py-2.5 font-display font-semibold text-white">
+          Check again
+        </button>
       </div>
     );
   }

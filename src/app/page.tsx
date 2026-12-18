@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: "Can I buy ZESA tokens on VoltZW?",
-    a: "The buy page shows whether token purchases are currently open, the supported payment methods and any service fee before you pay. If payments are not open, you can check your meter and join the launch list. The calculator, tariff tables and token-retrieval guides remain free.",
+    a: "The buy page shows whether token purchases are currently open, the supported payment methods and any service fee before you pay. When the vending service is available but payments are not open, you can check your meter and request a launch update. The calculator, tariff tables and token-retrieval guides remain free.",
   },
 ];
 

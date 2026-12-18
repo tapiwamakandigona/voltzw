@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     images: ["/opengraph-image.png"],
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
   // Explicit geo signals: the audience is Zimbabwe, and unqualified "ZESA"
   // impressions from other countries were converting at ~0.2%.
   other: { "geo.region": "ZW", "geo.placename": "Zimbabwe" },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import TokenStatus from "@/components/TokenStatus";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/buy/status/" },
   title: "Your ZESA Token",
   robots: { index: false },
 };

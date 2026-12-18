@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Are token purchases currently open?",
-    a: "The form above checks the current payment configuration. If payments are closed or unavailable, do not send money: you can request a launch update instead. No launch date is promised. The calculator, tariff tables and retrieval guides remain free.",
+    a: "The form above checks the current payment configuration. If payments are closed or unavailable, do not send money. Launch requests and meter checks are available only while the vending service is reachable. No launch date is promised. The calculator, tariff tables and retrieval guides remain free.",
   },
   {
     q: "What do I need to buy a ZESA token online?",

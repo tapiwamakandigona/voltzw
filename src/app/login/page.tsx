@@ -6,6 +6,7 @@ import Link from "next/link";
  *  this stub answers the crawl with a 200, explains that, and points people
  *  at the buy flow. Kept out of the index and the sitemap. */
 export const metadata: Metadata = {
+  alternates: { canonical: "/login/" },
   title: "No Login Needed — VoltZW",
   robots: { index: false, follow: true },
 };

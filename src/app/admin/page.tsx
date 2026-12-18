@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AdminOrders from "@/components/AdminOrders";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/admin/" },
   title: "Orders admin",
   robots: { index: false, follow: false },
 };

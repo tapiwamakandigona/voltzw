@@ -16,7 +16,7 @@ export function setApiForTest(url: string) {
  * built for `semi_auto` kept advertising live purchases while the function was
  * still on `coming_soon` — every customer who verified a meter got a 503 from
  * /order. The function is the single source of truth; the build-time constant
- * is only the optimistic first paint.
+ * is retained for compatibility, never proof that checkout is available.
  */
 export type PaymentMode = "coming_soon" | "semi_auto" | "paynow";
 
@@ -35,6 +35,8 @@ export type Health = {
   feePct: number | null;
   /** True until /health answers (or fails). */
   loading: boolean;
+  /** True only after a valid response from the vending service. */
+  available: boolean;
 };
 
 type HealthResponse = { configured?: boolean; paymentMode?: string; feePct?: number };
@@ -47,7 +49,7 @@ export function fetchHealth(): Promise<HealthResponse | null> {
     if (!API) {
       cached = Promise.resolve(null);
     } else {
-      cached = fetch(`${API}/health`)
+      cached = fetch(`${API}/health`, { signal: AbortSignal.timeout(8000) })
         .then((r) => (r.ok ? (r.json() as Promise<HealthResponse>) : null))
         .catch(() => null);
     }
@@ -65,32 +67,39 @@ export function normalizeMode(raw: unknown): PaymentMode | null {
 }
 
 /** Live purchasing is possible only when the function says so. */
-export function canBuy(h: Pick<Health, "mode" | "configured">): boolean {
+export function canBuy(h: Pick<Health, "mode" | "configured"> & Partial<Pick<Health, "available" | "loading">>): boolean {
+  if (h.loading || h.available === false) return false;
   if (h.mode === "semi_auto") return true; // doesn't depend on the Paynow config
   if (h.mode === "paynow") return h.configured;
   return false;
 }
 
+/** Missing, failed or invalid health must never open checkout. */
+export function resolveHealth(h: HealthResponse | null): Health {
+  const mode = normalizeMode(h?.paymentMode);
+  return {
+    mode: mode ?? "coming_soon",
+    configured: h?.configured === true,
+    feePct: typeof h?.feePct === "number" && Number.isFinite(h.feePct) && h.feePct >= 0 ? h.feePct : null,
+    loading: false,
+    available: mode !== null,
+  };
+}
+
 export function useHealth(): Health {
   const [state, setState] = useState<Health>({
-    mode: BUILD_MODE,
+    mode: "coming_soon",
     configured: false,
     feePct: null,
     loading: true,
+    available: false,
   });
 
   useEffect(() => {
     let alive = true;
     fetchHealth().then((h) => {
       if (!alive) return;
-      setState({
-        // /health unreachable → fall back to the build-time mode rather than
-        // claiming the shop is shut.
-        mode: normalizeMode(h?.paymentMode) ?? BUILD_MODE,
-        configured: h?.configured === true,
-        feePct: typeof h?.feePct === "number" && h.feePct >= 0 ? h.feePct : null,
-        loading: false,
-      });
+      setState(resolveHealth(h));
     });
     return () => {
       alive = false;
