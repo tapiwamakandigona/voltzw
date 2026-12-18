@@ -19,6 +19,17 @@ export function BuyPitch() {
     );
   }
 
+  if (!health.available) {
+    return (
+      <p className="mt-3 text-dim">
+        The vending service is currently unavailable. Meter checks, payments and launch
+        requests are paused. The <Link href="/" className="font-medium text-volt-deep underline">calculator</Link>,
+        {" "}<Link href="/zesa-tariffs/" className="font-medium text-volt-deep underline">tariffs</Link>
+        {" "}and token-retrieval guide still work without it.
+      </p>
+    );
+  }
+
   if (!live) {
     return (
       <p className="mt-3 text-dim">
@@ -58,6 +69,9 @@ export function BuyPitch() {
 /** Step 2 of the three-step strip: how the customer actually pays. */
 export function PayStep() {
   const health = useHealth();
+  if (health.loading || !health.available) {
+    return <p className="mt-1 text-dim">Payments stay paused until the vending service confirms availability. Do not send money while it is unavailable.</p>;
+  }
   if (!canBuy(health)) {
     return <p className="mt-1 text-dim">Check current availability below. When payments are closed, you can request a launch update instead.</p>;
   }

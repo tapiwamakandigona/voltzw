@@ -36,7 +36,7 @@ export default function BuyPromo() {
           ) : (
             <>
               Use the buy page to check your ZETDC prepaid meter and current payment availability.
-              If payments are closed, you can request a launch update. No launch date is promised.
+              Meter checks and launch requests require the vending service to be available. Do not send money while payments are closed.
               The calculator and tariff guides remain free.
             </>
           )}
@@ -45,7 +45,7 @@ export default function BuyPromo() {
           href="/buy/"
           className="mt-5 inline-block rounded-lg bg-volt px-6 py-3 font-semibold text-ink transition hover:bg-volt/80"
         >
-          {live ? "Buy tokens now →" : "Check your meter & join the list →"}
+          {live ? "Buy tokens now →" : "Check purchase availability →"}
         </Link>
       </div>
     </section>
