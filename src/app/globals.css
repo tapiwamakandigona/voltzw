@@ -165,3 +165,9 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   font-size: 0.72rem;
   color: rgba(255, 255, 255, 0.55);
 }
+
+/* Leave room for the four navigation actions on compact handsets. */
+@media (max-width: 360px) {
+  header .container-page { padding-inline: 8px; gap: 4px; }
+  header nav[aria-label="Primary"] { gap: 2px; }
+}
