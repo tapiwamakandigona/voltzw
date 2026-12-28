@@ -88,19 +88,13 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
    content off-screen on narrow viewports. Apply to the relative wrapper
    around an overflow-x-auto element. */
 .scroll-hint { position: relative; }
-.scroll-hint::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 1.75rem;
-  border-radius: inherit;
-  background: linear-gradient(to left, var(--card) 15%, transparent);
-  pointer-events: none;
-}
-@media (min-width: 640px) {
-  .scroll-hint::after { display: none; }
+/* Edge shadow painted behind the text, so it never bleaches digits. The first
+   layer moves with the content and covers the shadow once there is nothing
+   more to scroll to, so tables that fit show no hint at all. */
+.scroll-hint > div {
+  background:
+    linear-gradient(to left, var(--card) 50%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, rgba(22, 24, 29, 0.22), transparent) right / 0.9rem 100% no-repeat scroll;
 }
 
 @keyframes rise {
