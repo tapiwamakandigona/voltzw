@@ -118,10 +118,10 @@ export default function Calculator() {
     const { value: u, error } = parseInput(units, "the units you need");
     if (error) return { error, purchased: 0, slices: [] as BandSlice[] };
     const r = costForUnits(u, alreadyN);
-    const headline = currency === "USD" ? `US$${fmt(zwgToUsd(r.totalZwg))}` : `ZiG ${fmt(r.totalZwg)}`;
+    const headline = currency === "USD" ? `≈ US$${fmt(zwgToUsd(r.totalZwg))}` : `ZiG ${fmt(r.totalZwg)}`;
     const sub =
       currency === "USD"
-        ? `≈ ZiG ${fmt(r.totalZwg)} for ${fmt(u, 1)} kWh`
+        ? `ZiG ${fmt(r.totalZwg)} for ${fmt(u, 1)} kWh`
         : `≈ US$${fmt(zwgToUsd(r.totalZwg))} for ${fmt(u, 1)} kWh`;
     return { error: null, headline, purchased: u, sub, slices: r.slices };
   }, [mode, currency, amount, units, alreadyN]);
@@ -150,6 +150,9 @@ export default function Calculator() {
   const quotaUsed = Math.min(alreadyN, MONTHLY_QUOTA);
   const quotaPct = Math.round((quotaUsed / MONTHLY_QUOTA) * 100);
   const quotaAfterPct = Math.min(100, ((alreadyN + result.purchased) / MONTHLY_QUOTA) * 100);
+
+  // Tariffs are set in ZiG, so a US$ price is always an estimate.
+  const resultLabel = mode === "money" ? "You get" : currency === "USD" ? "Estimated cost" : "You pay";
 
   const inputCls =
     // The border swap (line → volt-deep, ≥3:1) plus soft halo IS the focus indicator here;
@@ -250,12 +253,12 @@ export default function Calculator() {
 
       {result.error ? (
         <div role="status" className="mt-6 rounded-xl border border-dashed border-line bg-paper p-5">
-          <p className="text-xs uppercase tracking-wider text-dim">{mode === "money" ? "You get" : "You pay"}</p>
+          <p className="text-xs uppercase tracking-wider text-dim">{resultLabel}</p>
           <p id="calc-error" className="font-display mt-1 text-lg font-semibold">{result.error}</p>
           <p className="mt-1 text-sm text-dim">
             {mode === "money"
               ? "Type how much you want to spend and we'll show the units, band by band."
-              : "Type how many units you need and we'll show the exact cost, band by band."}
+              : "Type how many units you need and we'll show the cost, band by band."}
           </p>
         </div>
       ) : (
@@ -264,7 +267,7 @@ export default function Calculator() {
               as one instrument instead of a headline over empty space. */}
           <div className="sm:flex sm:items-center sm:justify-between sm:gap-8">
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-wider text-white/60">{mode === "money" ? "You get" : "You pay"}</p>
+              <p className="text-xs uppercase tracking-wider text-white/60">{resultLabel}</p>
               <p className="font-display mt-1 text-3xl font-bold text-volt sm:text-4xl">{result.headline}</p>
               <p className="mt-1 text-sm text-white/70">{result.sub}</p>
             </div>
@@ -321,6 +324,11 @@ export default function Calculator() {
             <>
               You have used your full <strong>{MONTHLY_QUOTA} kWh</strong> discounted quota this month, so every unit
               you buy now is charged at the top rate. If you can wait, the cheapest band opens again on the 1st.
+            </>
+          ) : result.error ? (
+            <>
+              <strong>{fmt(quotaUsed, 0)} of {MONTHLY_QUOTA} kWh</strong> used this month.{" "}
+              <strong>{fmt(quota.units, 0)} kWh</strong> left at discounted rates until the quota resets on the 1st.
             </>
           ) : (
             <>

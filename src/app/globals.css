@@ -128,9 +128,11 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   position: relative;
   height: 168px;
   width: 275px; /* 6 bars × (40+7) − gap */
-  margin: 0 auto;
+  /* Centred even when the card is narrower than the scene (phones). */
+  left: 50%;
+  margin-left: -171px; /* half the scene, plus 34px because the rotation leans right */
   transform-style: preserve-3d;
-  transform: translateY(14px) scale(0.94) rotateX(var(--rx)) rotateZ(var(--rz));
+  transform: translateY(30px) scale(0.8) rotateX(var(--rx)) rotateZ(var(--rz));
   transition: transform 0.25s ease-out;
 }
 .stairs-bar {
