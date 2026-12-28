@@ -8,6 +8,7 @@ import {
 } from "@/lib/tariff";
 import { BulbIcon } from "@/components/icons";
 import { track } from "@/lib/analytics";
+import { copyText } from "@/lib/clipboard";
 import TariffStaircase from "@/components/TariffStaircase";
 
 type Mode = "money" | "units";
@@ -125,7 +126,7 @@ export default function Calculator() {
     return { error: null, headline, sub, slices: r.slices };
   }, [mode, currency, amount, units, alreadyN]);
 
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
   function trackInputUse(source: "input" | "quick_amount") {
     if (result.error) return;
@@ -283,18 +284,21 @@ export default function Calculator() {
             </a>
             <button
               type="button"
-              onClick={() => {
-                navigator.clipboard?.writeText(shareText);
+              onClick={async () => {
+                const ok = await copyText(shareText);
+                setCopyState(ok ? "copied" : "failed");
+                setTimeout(() => setCopyState("idle"), 2400);
+                if (!ok) return;
                 track("copy_tariff_result", {
                   direction: mode === "money" ? "money_to_units" : "units_to_money",
                   denomination: currency,
                 });
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1600);
               }}
               className="min-h-9 rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold text-white/80 transition hover:border-white/60 hover:text-white"
             >
-              {copied ? "Copied ✓" : "Copy result"}
+              <span aria-live="polite">
+                {copyState === "copied" ? "Copied ✓" : copyState === "failed" ? "Couldn't copy, use Share" : "Copy result"}
+              </span>
             </button>
           </div>
         </div>
@@ -309,9 +313,19 @@ export default function Calculator() {
         </div>
         <p className="mt-2">
           You have used <strong>{fmt(quotaUsed, 0)} of {MONTHLY_QUOTA} kWh</strong> ({quotaPct}%) of this month&apos;s
-          discounted quota. Buying your remaining <strong>{fmt(quota.units, 0)} discounted units</strong> before the
-          quota resets on the 1st costs <strong>ZiG {fmt(quota.costZwg)}</strong> (≈ US${fmt(zwgToUsd(quota.costZwg))}).
-          Anything above 400 kWh in the same month is charged at the top rate.
+          discounted quota.{" "}
+          {quota.units > 0 ? (
+            <>
+              Buying your remaining <strong>{fmt(quota.units, 0)} discounted units</strong> before the quota resets on
+              the 1st costs <strong>ZiG {fmt(quota.costZwg)}</strong> (≈ US${fmt(zwgToUsd(quota.costZwg))}). Anything
+              above {MONTHLY_QUOTA} kWh in the same month is charged at the top rate.
+            </>
+          ) : (
+            <>
+              Every unit you buy now is charged at the top rate. If you can wait, the cheapest band opens again when the
+              quota resets on the 1st.
+            </>
+          )}
         </p>
       </div>
 
