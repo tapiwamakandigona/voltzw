@@ -15,6 +15,9 @@ type StatusResp = {
   error?: string;
 };
 
+/** Consecutive failed status checks (5 s apart) before we stop and say so. */
+const MAX_STATUS_FAILURES = 4;
+
 function formatToken(t: string) {
   const digits = t.replace(/\D/g, "");
   return digits.replace(/(\d{4})(?=\d)/g, "$1 ").trim() || t;
@@ -38,6 +41,7 @@ export default function TokenStatus() {
   const [copied, setCopied] = useState(false);
   const [ref, setRef] = useState<string | null>(null);
   const tries = useRef(0);
+  const failures = useRef(0);
 
   useEffect(() => {
     // CONTRACT-3: the host's trailing-slash redirect can drop the query
@@ -63,11 +67,19 @@ export default function TokenStatus() {
       try {
         const res = await fetch(`${API}/status?ref=${encodeURIComponent(orderRef!)}`);
         if (res.status === 404) { setNotFound(true); return; }
-        if (!res.ok) { setUnavailable(true); return; }
+        if (!res.ok) throw new Error(`status ${res.status}`);
         const data = (await res.json()) as StatusResp;
+        if (stop) return;
+        failures.current = 0;
         setState(data);
         if (data.status === "delivered" || data.status === "vend_failed" || data.status === "cancelled") return;
-      } catch { setUnavailable(true); return; }
+      } catch {
+        // One dropped request on mobile data must not end the wait for a paid
+        // token: keep polling, and only give up after repeated failures.
+        if (stop) return;
+        failures.current += 1;
+        if (failures.current >= MAX_STATUS_FAILURES) { setUnavailable(true); return; }
+      }
       if (tries.current < 60) setTimeout(poll, 5000);
       else setTimedOut(true);
     }
