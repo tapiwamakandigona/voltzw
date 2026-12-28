@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/zesa-tariffs/pdf/`, lastModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${base}/units/`, lastModified, changeFrequency: "daily", priority: 0.8 },
     { url: `${base}/retrieve-zesa-token/`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/zesa-meter-codes/`, changeFrequency: "yearly", priority: 0.8 },
     { url: `${base}/privacy/`, changeFrequency: "yearly", priority: 0.2 },
   ];
 

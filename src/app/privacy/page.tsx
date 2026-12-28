@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
  *  update it in the same PR as any change to what the site collects. */
 export const metadata: Metadata = pageMeta(
   "Privacy policy",
-  "What VoltZW collects and why: the free ZESA tools collect nothing, purchases share only what is needed to vend a token, analytics is opt-in, and ads on informational pages are served by Google AdSense.",
+  "What VoltZW collects and why: what you type into the free tools stays in your browser, purchases share only what is needed to vend a token, analytics is opt-in, and ads on informational pages are served by Google AdSense.",
   "/privacy/",
 );
 
