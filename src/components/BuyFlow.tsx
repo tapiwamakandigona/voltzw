@@ -263,20 +263,20 @@ export default function BuyFlow() {
         </p>
       )}
       {/* progress */}
-      <div className="flex border-b border-line text-xs font-medium uppercase tracking-wider">
+      <div className="flex border-b border-line text-[11px] font-medium uppercase tracking-normal min-[360px]:text-xs sm:tracking-wider">
         {(["meter", "amount"] as const).map((s, i) => {
           const active = step === s || ((step === "redirecting" || step === "waitlisted" || step === "ecocash") && s === "amount");
           const done = s === "meter" && step !== "meter";
           return (
             <div
               key={s}
-              className={`flex-1 px-4 py-3 transition-colors ${
+              className={`min-w-0 flex-1 px-2 py-3 transition-colors sm:px-4 ${
                 active ? "bg-volt/15 text-ink" : done ? "text-volt-deep" : "text-dim"
               }`}
             >
               <span aria-hidden className="mr-1.5 font-mono">{done ? "✓" : `${i + 1}.`}</span>
               {done && <span className="sr-only">Completed: </span>}
-              <span className="whitespace-nowrap">{s === "meter" ? "Your meter" : "Amount & payment"}</span>
+              <span className="whitespace-nowrap">{s === "meter" ? "Your meter" : <><span className="hidden min-[360px]:inline">Amount &amp; </span>payment</>}</span>
             </div>
           );
         })}
