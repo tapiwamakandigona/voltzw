@@ -395,7 +395,14 @@ export default function BuyFlow() {
                   {amtError}
                 </p>
               )}
-              {!amtError && estimate && <p className="mt-1.5 text-xs text-volt-deep">{estimate}</p>}
+              {!amtError && estimate && (
+                <p className="mt-1.5 text-xs text-volt-deep">
+                  {tokenValue !== null && (
+                    <>After the {currency === "USD" ? "$" : "ZWG "}{fmt(amt - tokenValue)} service fee: </>
+                  )}
+                  {estimate}
+                </p>
+              )}
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
