@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta(
   "/privacy/",
 );
 
-const UPDATED = "2 October 2026";
+const UPDATED = "28 December 2026";
 
 const linkCls = "underline decoration-volt-deep underline-offset-2 hover:text-volt-deep";
 
@@ -40,11 +40,11 @@ export default function PrivacyPage() {
       </section>
 
       <div className="container-page mt-10 max-w-3xl space-y-10">
-        <Section id="free-tools" title="The free tools collect nothing">
+        <Section id="free-tools" title="What you type stays in your browser">
           <p>
             The calculator, tariff tables, units pages and token-retrieval guides work entirely in your
             browser. What you type into the calculator is not sent to VoltZW, and no account or login is
-            needed to use any of them.
+            needed to use any of them. Analytics, ads and hosting are covered below.
           </p>
         </Section>
 
