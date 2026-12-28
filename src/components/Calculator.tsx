@@ -106,24 +106,24 @@ export default function Calculator() {
   const result = useMemo(() => {
     if (mode === "money") {
       const { value: raw, error } = parseInput(amount, "an amount");
-      if (error) return { error, slices: [] as BandSlice[] };
+      if (error) return { error, purchased: 0, slices: [] as BandSlice[] };
       const amtZwg = currency === "USD" ? usdToZwg(raw) : raw;
       const r = unitsForAmount(amtZwg, alreadyN);
       const sub =
         currency === "USD"
           ? `for US$${fmt(raw)} (≈ ZiG ${fmt(amtZwg)})`
           : `for ZiG ${fmt(raw)} (≈ US$${fmt(zwgToUsd(raw))})`;
-      return { error: null, headline: `${fmt(r.totalUnits, 1)} kWh`, sub, slices: r.slices };
+      return { error: null, headline: `${fmt(r.totalUnits, 1)} kWh`, purchased: r.totalUnits, sub, slices: r.slices };
     }
     const { value: u, error } = parseInput(units, "the units you need");
-    if (error) return { error, slices: [] as BandSlice[] };
+    if (error) return { error, purchased: 0, slices: [] as BandSlice[] };
     const r = costForUnits(u, alreadyN);
     const headline = currency === "USD" ? `US$${fmt(zwgToUsd(r.totalZwg))}` : `ZiG ${fmt(r.totalZwg)}`;
     const sub =
       currency === "USD"
         ? `≈ ZiG ${fmt(r.totalZwg)} for ${fmt(u, 1)} kWh`
         : `≈ US$${fmt(zwgToUsd(r.totalZwg))} for ${fmt(u, 1)} kWh`;
-    return { error: null, headline, sub, slices: r.slices };
+    return { error: null, headline, purchased: u, sub, slices: r.slices };
   }, [mode, currency, amount, units, alreadyN]);
 
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
@@ -145,9 +145,11 @@ export default function Calculator() {
     return `ZESA today: ${result.headline} ${result.sub}${context}. Checked on zesa.tapiwa.me`;
   }, [result, alreadyN]);
 
-  const quota = useMemo(() => remainingQuota(alreadyN), [alreadyN]);
+  // The tip follows the purchase above it: what is left of the quota afterwards.
+  const quota = useMemo(() => remainingQuota(alreadyN + result.purchased), [alreadyN, result.purchased]);
   const quotaUsed = Math.min(alreadyN, MONTHLY_QUOTA);
   const quotaPct = Math.round((quotaUsed / MONTHLY_QUOTA) * 100);
+  const quotaAfterPct = Math.min(100, ((alreadyN + result.purchased) / MONTHLY_QUOTA) * 100);
 
   const inputCls =
     // The border swap (line → volt-deep, ≥3:1) plus soft halo IS the focus indicator here;
@@ -210,7 +212,7 @@ export default function Calculator() {
           )}
           {/* One-tap presets live directly under the field they fill —
               93% of visitors are on phones, where typing is the slow part. */}
-          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Quick amounts">
+          <div className="mt-2 flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Quick amounts">
             {(mode === "money" ? (currency === "USD" ? QUICK_USD : QUICK_ZWG) : QUICK_UNITS).map((v) => {
               const current = mode === "money" ? amount : units;
               const active = parseFloat(current) === v;
@@ -228,11 +230,13 @@ export default function Calculator() {
                     });
                   }}
                   aria-pressed={active}
-                  className={`min-h-9 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                  aria-label={mode === "money" ? (currency === "USD" ? `US$${v}` : `ZiG ${v}`) : `${v} units`}
+                  className={`min-h-9 rounded-full border px-2.5 py-1.5 text-xs font-semibold transition ${
                     active ? "border-volt-deep bg-volt text-ink" : "border-line bg-paper text-dim hover:border-volt-deep hover:text-ink"
                   }`}
                 >
-                  {mode === "money" ? (currency === "USD" ? `US$${v}` : `ZiG ${v}`) : `${v} units`}
+                  {/* The field label above already names ZiG or kWh; bare numbers keep all five on one row. */}
+                  {mode === "money" && currency === "USD" ? `US$${v}` : v}
                 </button>
               );
             })}
@@ -308,22 +312,32 @@ export default function Calculator() {
 
       <div className="mt-5 rounded-lg border border-volt/60 bg-volt/10 p-4 text-sm leading-relaxed">
         <p className="font-semibold"><BulbIcon />Quota tip</p>
-        <div aria-hidden className="mt-2 h-1.5 overflow-hidden rounded-full bg-card">
-          <div className="h-1.5 rounded-full bg-volt-deep transition-[width]" style={{ width: `${quotaPct}%` }} />
+        <div aria-hidden className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-card">
+          <div className="absolute inset-y-0 left-0 rounded-full bg-volt transition-[width]" style={{ width: `${quotaAfterPct}%` }} />
+          <div className="absolute inset-y-0 left-0 rounded-full bg-volt-deep transition-[width]" style={{ width: `${quotaPct}%` }} />
         </div>
         <p className="mt-2">
-          You have used <strong>{fmt(quotaUsed, 0)} of {MONTHLY_QUOTA} kWh</strong> ({quotaPct}%) of this month&apos;s
-          discounted quota.{" "}
-          {quota.units > 0 ? (
+          {quotaUsed >= MONTHLY_QUOTA ? (
             <>
-              Buying your remaining <strong>{fmt(quota.units, 0)} discounted units</strong> before the quota resets on
-              the 1st costs <strong>ZiG {fmt(quota.costZwg)}</strong> (≈ US${fmt(zwgToUsd(quota.costZwg))}). Anything
-              above {MONTHLY_QUOTA} kWh in the same month is charged at the top rate.
+              You have used your full <strong>{MONTHLY_QUOTA} kWh</strong> discounted quota this month, so every unit
+              you buy now is charged at the top rate. If you can wait, the cheapest band opens again on the 1st.
             </>
           ) : (
             <>
-              Every unit you buy now is charged at the top rate. If you can wait, the cheapest band opens again when the
-              quota resets on the 1st.
+              Before this purchase: <strong>{fmt(quotaUsed, 0)} of {MONTHLY_QUOTA} kWh</strong> of this month&apos;s
+              discounted quota used.{" "}
+              {quota.units > 0 ? (
+                <>
+                  After it: <strong>{fmt(quota.units, 1)} discounted kWh</strong> left, which would cost another{" "}
+                  <strong>ZiG {fmt(quota.costZwg)}</strong> (≈ US${fmt(zwgToUsd(quota.costZwg))}) before the quota
+                  resets on the 1st. Anything above {MONTHLY_QUOTA} kWh in the same month is charged at the top rate.
+                </>
+              ) : (
+                <>
+                  After it the quota is used up, and any more units this month are charged at the top rate. It resets
+                  on the 1st.
+                </>
+              )}
             </>
           )}
         </p>

@@ -87,16 +87,20 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }} />
 
       <section className="border-b border-line bg-ink text-white">
-        <div className="container-page py-12 sm:py-16">
+        <div className="container-page pb-12 pt-6 sm:py-16">
           <p className="text-xs font-semibold uppercase tracking-widest text-volt">Free · No login · Live tariffs</p>
-          <h1 className="font-display mt-3 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">
+          <h1 className="font-display mt-2 max-w-2xl text-3xl font-bold leading-tight sm:mt-3 sm:text-5xl">
             ZESA calculator with the{" "}
             {/* Art-directed break: the yellow phrase gets its own line on
                 desktop instead of wrapping mid-phrase. */}
             <br className="hidden lg:block" />
             <span className="text-volt">real stepped tariffs<span aria-hidden>.</span></span>
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/70">
+          {/* Phones get one short sentence so the answer sits near the first screen. */}
+          <p className="mt-2 text-white/70 sm:hidden">
+            Includes the 6% REA levy and your {MONTHLY_QUOTA} kWh monthly quota.
+          </p>
+          <p className="mt-4 hidden max-w-2xl text-lg text-white/70 sm:block">
             See exactly how many units your ZiG (ZWG) or US dollars buy — band by band, including the
             6% REA levy and your 400 kWh monthly quota. Updated whenever ZERA changes the rates.
           </p>
