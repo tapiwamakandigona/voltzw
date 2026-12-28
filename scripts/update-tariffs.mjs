@@ -57,6 +57,13 @@ const LEGACY_NUM = String.raw`([\d.]+)\s*ZiG\s+([\d.]+)\s*ZiG\s+US\$\s*([\d.]+)`
 
 const round4 = (n) => +n.toFixed(4);
 
+/** ZWG per US$ implied by a schedule. Both sides must be before the REA levy:
+ *  dividing the levy-inclusive ZiG price by the USD base price overstates the
+ *  rate by 6% (that bug ran until 2026-12-28; RBZ's mid rate confirms this one). */
+export function deriveFx(bands) {
+  return +(bands[0].baseZwg / bands[0].usdApprox).toFixed(2);
+}
+
 const FORMATS = [
   {
     name: "current",
@@ -183,7 +190,7 @@ async function main() {
 
   if (changed) {
     current.effectiveDate = sourceDate;
-    current.zwgPerUsdApprox = +(scraped[0].inclLevyZwg / scraped[0].usdApprox).toFixed(1);
+    current.zwgPerUsdApprox = deriveFx(scraped);
     current.bands = current.bands.map((b, i) => ({ ...b, ...scraped[i] }));
   }
 
