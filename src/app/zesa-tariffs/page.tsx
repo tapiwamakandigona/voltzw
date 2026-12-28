@@ -49,7 +49,8 @@ export default function TariffsPage() {
       <section className="border-b border-line bg-ink text-white">
         <div className="container-page py-12">
           <p className="text-xs font-semibold uppercase tracking-widest text-volt">
-            Effective {TARIFFS.effectiveDate} · verified {TARIFFS.lastVerified}
+            <span className="whitespace-nowrap">Effective {TARIFFS.effectiveDate}</span> ·{" "}
+            <span className="whitespace-nowrap">verified {TARIFFS.lastVerified}</span>
           </p>
           <h1 className="font-display mt-3 text-4xl font-bold">Current ZESA tariffs<span aria-hidden className="text-volt">.</span></h1>
           <p className="mt-3 max-w-2xl text-white/70">
@@ -62,10 +63,10 @@ export default function TariffsPage() {
               Every {CURRENT_MONTH_LABEL} schedule →
             </Link>
             <Link href="/zesa-tariffs/history/" className="underline hover:text-volt">
-              See how these rates have moved since {FIRST_DATE} →
+              Rate history since {FIRST_DATE.slice(0, 4)} →
             </Link>
             <Link href="/zesa-tariffs/pdf/" className="underline hover:text-volt">
-              Download the {CURRENT_MONTH_LABEL} tariff table (PDF) →
+              {CURRENT_MONTH_LABEL} tariff PDF →
             </Link>
           </p>
         </div>
@@ -76,10 +77,10 @@ export default function TariffsPage() {
           <table className="w-full text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-line bg-paper text-left text-xs uppercase tracking-wider text-dim">
-                <th className="px-2 py-3 font-medium sm:px-4">Consumption band (monthly)</th>
-                <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">Base ZWG/unit</th>
-                <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">Incl. 6% REA</th>
-                <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">≈ USD/unit</th>
+                <th className="px-2 py-3 font-medium sm:px-4">Monthly band</th>
+                <th className="px-2 py-3 text-right font-medium sm:px-4">You pay, ZWG/unit</th>
+                <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">≈ US$</th>
+                <th className="px-2 py-3 text-right font-medium sm:px-4">Before levy, ZWG</th>
               </tr>
             </thead>
             <tbody>
@@ -95,9 +96,9 @@ export default function TariffsPage() {
                       <span className="block h-1 rounded-full" style={{ width: `${Math.round((b.inclLevyZwg / BANDS[BANDS.length - 1].inclLevyZwg) * 100)}%`, background: bandColor(i) }} />
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-2 py-3 text-right font-mono sm:px-4">{fmt(b.baseZwg, 4)}</td>
                   <td className="whitespace-nowrap px-2 py-3 text-right font-mono sm:px-4 font-semibold">{fmt(b.inclLevyZwg, 4)}</td>
                   <td className="whitespace-nowrap px-2 py-3 text-right font-mono sm:px-4">${fmt(b.usdApprox)}</td>
+                  <td className="whitespace-nowrap px-2 py-3 text-right font-mono text-dim sm:px-4">{fmt(b.baseZwg, 4)}</td>
                 </tr>
               ))}
             </tbody>
@@ -105,7 +106,7 @@ export default function TariffsPage() {
         </div>
         </div>
         <p className="mt-3 text-xs text-dim">
-          Source: ZERA-approved ZETDC schedule via Zimpricecheck & Magetsi. USD estimates only — you pay in ZWG unless
+          &ldquo;You pay&rdquo; includes the 6% REA levy. Source: ZERA-approved ZETDC schedule via Zimpricecheck & Magetsi. USD estimates only — you pay in ZWG unless
           using a USD channel. We verify this table against published rates and update it whenever tariffs change.
         </p>
       </section>
@@ -245,10 +246,10 @@ export default function TariffsPage() {
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:p-8">
           <div>
             <h2 className="font-display text-xl font-bold">Ready to top up?</h2>
-            <p className="mt-1 text-sm text-white/70">Buy ZESA tokens with EcoCash in USD or ZWG — token on screen and by SMS.</p>
+            <p className="mt-1 text-sm text-white/70">See whether token purchases are open right now, and how you can pay.</p>
           </div>
           <Link href="/buy/" className="shrink-0 rounded-lg bg-volt px-6 py-3 font-semibold text-ink transition hover:bg-volt/80">
-            Buy tokens →
+            Check availability →
           </Link>
         </div>
       </section>
