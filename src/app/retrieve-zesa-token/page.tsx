@@ -70,7 +70,7 @@ const methods = [
     steps: [
       <>Dial <strong>*151#</strong> and go to <strong>Make Payment → Pay Bill</strong> — the biller code for ZESA prepaid is <strong>04336</strong>. Your recent bill payments (with tokens) are in the transaction history.</>,
       <>Check your SMS inbox for the original EcoCash confirmation — the 20-digit token is in the message. Search your messages for &ldquo;ZETDC&rdquo; or &ldquo;token&rdquo;.</>,
-      <>Still nothing? Call Econet customer care on <strong>114</strong> with the transaction reference and ask for the token to be resent.</>,
+      <>Still nothing? Call Econet customer care on <a href="tel:114" className="font-semibold text-ink underline hover:text-volt-deep">114</a> with the transaction reference and ask for the token to be resent.</>,
     ],
   },
   {
@@ -93,7 +93,7 @@ const methods = [
     title: "The ZETDC self-service portal",
     id: "zetdc",
     steps: [
-      <>Visit <strong>selfservice.zetdc.co.zw</strong> and register with your meter number. Note: registration asks for details of a <strong>previous token purchase</strong>, so keep any old token handy — this is the portal&apos;s biggest catch.</>,
+      <>Visit <a href="https://selfservice.zetdc.co.zw" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline hover:text-volt-deep">selfservice.zetdc.co.zw</a> and register with your meter number. Note: registration asks for details of a <strong>previous token purchase</strong>, so keep any old token handy — this is the portal&apos;s biggest catch.</>,
       <>Once registered, use <strong>View Token</strong> to see tokens issued to your meter, including ones that never arrived by SMS.</>,
       <>ZETDC also runs official WhatsApp fault-report lines and the national call centre (<strong>0242 704 245-9</strong>) — useful when the whole vending system is down.</>,
     ],

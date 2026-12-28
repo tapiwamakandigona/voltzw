@@ -79,8 +79,8 @@ export default function TariffPdfPage() {
             The full ZERA-approved ZETDC stepped tariff table in{" "}
             <strong className="text-volt">ZiG (ZWG) and USD</strong>, as one printable A4 page.
             No sign-up, no watermark — and unlike most tariff PDFs floating around WhatsApp,
-            this one is regenerated <strong className="text-volt">every day</strong>, so it can
-            never be months out of date.
+            this one is regenerated <strong className="text-volt">every day</strong>, with
+            the verified date printed on it. Come back here for the latest rates.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
