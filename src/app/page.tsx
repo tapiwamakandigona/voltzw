@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "How do I check my ZESA balance online?",
-    a: "Your remaining units live on the meter itself — press 07 on most prepaid meters to display the balance. To see your purchase history and past tokens, use the ZETDC self-service portal, or the channel you bought from (EcoCash, your bank, or an online vendor).",
+    a: "Your remaining units live on the meter itself — type 801 on a Hexing meter or i002 on Landis & Gyr, then press Enter. To see your purchase history and past tokens, use the ZETDC self-service portal, or the channel you bought from (EcoCash, your bank, or an online vendor).",
   },
   {
     q: "Is ZiG the same as ZWG?",
