@@ -65,7 +65,7 @@ const howToJsonLd = {
 
 const methods = [
   {
-    title: "Bought with EcoCash?",
+    title: "Paid ZESA directly with EcoCash?",
     id: "ecocash",
     steps: [
       <>Dial <strong>*151#</strong> and go to <strong>Make Payment → Pay Bill</strong> — the biller code for ZESA prepaid is <strong>04336</strong>. Your recent bill payments (with tokens) are in the transaction history.</>,
@@ -128,6 +128,7 @@ export default function RetrievePage() {
         <ul className="flex flex-wrap gap-2">
           {[
             { href: "#ecocash", label: "EcoCash" },
+            { href: "#from-voltzw", label: "VoltZW" },
             { href: "#bank", label: "Bank app / USSD" },
             { href: "#online", label: "Online vendor" },
             { href: "#zetdc", label: "ZETDC portal" },
@@ -162,6 +163,18 @@ export default function RetrievePage() {
             </ol>
           </div>
         ))}
+
+        <div id="from-voltzw" className="scroll-mt-20 rounded-2xl border border-line bg-card p-6 shadow-sm">
+          <h2 className="font-display text-xl font-bold">Bought on VoltZW?</h2>
+          <p className="mt-3 text-sm leading-relaxed text-dim">
+            Open the{" "}
+            <Link href="/buy/status/" className="font-semibold text-ink underline hover:text-volt-deep">order status page</Link>{" "}
+            on the same phone and browser you bought with. It remembers your latest order. Check your SMS inbox too. If
+            the token is still missing, do not pay again:{" "}
+            <a href="mailto:silentics.org@gmail.com" className="font-semibold text-ink underline hover:text-volt-deep">email us</a>{" "}
+            with your order reference.
+          </p>
+        </div>
 
         <div className="pt-2">
           <h2 className="font-display text-2xl font-bold">Token not received? Quick answers</h2>
