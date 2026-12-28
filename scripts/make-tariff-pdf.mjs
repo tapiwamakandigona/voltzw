@@ -57,7 +57,7 @@ doc.font("Helvetica-Bold").fontSize(13).fillColor(INK).text("Stepped bands (per 
 doc.moveDown(0.5);
 table(
   ["Consumption band", "Base ZWG/unit", `Incl. ${t.reaLevyPct}% REA`, "~ USD/unit"],
-  t.bands.map((b) => [b.label, fmt(b.baseZwg, 4), fmt(b.inclLevyZwg, 4), `$${fmt(b.usdApprox, 2)}`]),
+  t.bands.map((b) => [b.label, fmt(b.baseZwg, 4), fmt(b.inclLevyZwg, 4), `$${fmt(b.inclLevyZwg / t.zwgPerUsdApprox, 2)}`]),
   [170, 110, 110, 97], ["left", "right", "right", "right"], BAND_COLORS,
 );
 

@@ -13,7 +13,7 @@ export async function GET() {
       d: "date the schedule took effect (YYYY-MM-DD)",
       base: "six band prices in ZWG/kWh, excluding the levy",
       incl: "six band prices in ZWG/kWh, including the 6% REA levy",
-      fx: "published ZWG per USD reference rate",
+      fx: "ZWG per USD rate implied by the published schedule (both sides before the 6% levy)",
     },
     from: FIRST_DATE,
     to: LATEST?.d ?? null,

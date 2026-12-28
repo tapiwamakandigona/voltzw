@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: "What are the ZESA tariffs in USD?",
-    a: `ZETDC prices are set in ZiG, but converted at the reference rate the ${TARIFFS.effectiveDate} schedule works out to roughly US$${TARIFFS.bands[0].usdApprox.toFixed(2)} per unit for the first 50 units, rising band by band to about US$${TARIFFS.bands[TARIFFS.bands.length - 1].usdApprox.toFixed(2)} per unit above 400 kWh. The full table in both currencies is on our tariffs page.`,
+    a: `ZETDC prices are set in ZiG, but converted at the reference rate the ${TARIFFS.effectiveDate} schedule works out to roughly US$${fmt(zwgToUsd(TARIFFS.bands[0].inclLevyZwg))} per unit for the first 50 units, rising band by band to about US$${fmt(zwgToUsd(TARIFFS.bands[TARIFFS.bands.length - 1].inclLevyZwg))} per unit above 400 kWh. The full table in both currencies is on our tariffs page.`,
   },
   {
     q: "Can I buy ZESA tokens on VoltZW?",

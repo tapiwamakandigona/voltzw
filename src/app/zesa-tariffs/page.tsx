@@ -98,7 +98,7 @@ export default function TariffsPage() {
                     </span>
                   </td>
                   <td className="whitespace-nowrap px-1.5 py-3 text-right font-mono sm:px-4 font-semibold">{fmt(b.inclLevyZwg, 4)}</td>
-                  <td className="whitespace-nowrap px-1.5 py-3 text-right font-mono sm:px-4">${fmt(b.usdApprox)}</td>
+                  <td className="whitespace-nowrap px-1.5 py-3 text-right font-mono sm:px-4">${fmt(zwgToUsd(b.inclLevyZwg))}</td>
                   <td className="whitespace-nowrap px-1.5 py-3 text-right font-mono text-dim sm:px-4">{fmt(b.baseZwg, 4)}</td>
                 </tr>
               ))}
