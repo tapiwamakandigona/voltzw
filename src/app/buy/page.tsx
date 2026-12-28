@@ -110,7 +110,7 @@ export default function BuyPage() {
         <h2 className="font-display text-xl font-bold">Know what you are buying</h2>
         <p className="mt-2 text-sm text-dim">
           Today&apos;s answer for the amounts people top up with, at the ZERA-approved rates
-          effective {TARIFFS.effectiveDate}:
+          effective {TARIFFS.effectiveDate}, as a first purchase of the month and before any service fee:
         </p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {popular.map((p) => (
