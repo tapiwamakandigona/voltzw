@@ -23,7 +23,7 @@ const faq = [
   },
   {
     q: "How do I retrieve a ZESA token bought with EcoCash?",
-    a: "Dial *151#, go to Make Payment and check your Pay Bill history, or look through your EcoCash SMS statement — the token is in the transaction record. You can also call Econet on 114 and ask for the token to be resent.",
+    a: "Dial *151#, go to Make Payment, Regular Payment, Pay ZESA, then View Token, and enter your meter number. The token is also in your original EcoCash SMS. You can call EcoCash on 114 and ask for the token to be resent.",
   },
   {
     q: "How do I retrieve a ZESA token on ZB, CBZ, Steward or another bank?",
@@ -56,7 +56,7 @@ const howToJsonLd = {
   description: "Recover a ZESA prepaid electricity token that never arrived by SMS, using the channel you bought from.",
   step: [
     { "@type": "HowToStep", name: "Identify where you bought", text: "Token retrieval always goes through the channel you purchased from: EcoCash, your bank, an online vendor, or ZETDC directly." },
-    { "@type": "HowToStep", name: "EcoCash", text: "Dial *151# , go to Make Payment → Pay Bill history, or check your EcoCash SMS statement. You can also call Econet on 114 to have the token resent." },
+    { "@type": "HowToStep", name: "EcoCash", text: "Dial *151#, go to Make Payment → Regular Payment → Pay ZESA → View Token and enter your meter number, or check your original EcoCash SMS. You can also call EcoCash on 114 to have the token resent." },
     { "@type": "HowToStep", name: "Bank purchases (ZB, CBZ, Steward, FBC, NMB and others)", text: "Reopen the bank app's ZESA/bill payments section and view the transaction details — the token is usually stored there. Otherwise contact the bank's support line with your reference number." },
     { "@type": "HowToStep", name: "ZETDC self-service portal", text: "Register at selfservice.zetdc.co.zw with your meter number and a past token, then view your token history." },
     { "@type": "HowToStep", name: "In person", text: "Visit a ZETDC banking hall or service centre with your meter number and proof of payment." },
@@ -68,9 +68,9 @@ const methods = [
     title: "Paid ZESA directly with EcoCash?",
     id: "ecocash",
     steps: [
-      <>Dial <strong>*151#</strong> and go to <strong>Make Payment → Pay Bill</strong> — the biller code for ZESA prepaid is <strong>04336</strong>. Your recent bill payments (with tokens) are in the transaction history.</>,
+      <>Dial <strong>*151#</strong> and go to <strong>Make Payment → Regular Payment → Pay ZESA → View Token</strong>, then enter your meter number. EcoCash renames menus now and then, so look for &ldquo;View Token&rdquo; under ZESA.</>,
       <>Check your SMS inbox for the original EcoCash confirmation — the 20-digit token is in the message. Search your messages for &ldquo;ZETDC&rdquo; or &ldquo;token&rdquo;.</>,
-      <>Still nothing? Call Econet customer care on <a href="tel:114" className="font-semibold text-ink underline hover:text-volt-deep">114</a> with the transaction reference and ask for the token to be resent.</>,
+      <>Still nothing? Call EcoCash customer care on <a href="tel:114" className="font-semibold text-ink underline hover:text-volt-deep">114</a> with the transaction reference and ask for the token to be resent.</>,
     ],
   },
   {
@@ -95,7 +95,7 @@ const methods = [
     steps: [
       <>Visit <a href="https://selfservice.zetdc.co.zw" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline hover:text-volt-deep">selfservice.zetdc.co.zw</a> and register with your meter number. Note: registration asks for details of a <strong>previous token purchase</strong>, so keep any old token handy — this is the portal&apos;s biggest catch.</>,
       <>Once registered, use <strong>View Token</strong> to see tokens issued to your meter, including ones that never arrived by SMS.</>,
-      <>ZETDC also runs official WhatsApp fault-report lines and the national call centre (<strong>0242 704 245-9</strong>) — useful when the whole vending system is down.</>,
+      <>The ZETDC contact centre answers on <a href="tel:08688003485" className="font-semibold text-ink underline hover:text-volt-deep">0868 800 3485</a>, <a href="tel:0242704040" className="font-semibold text-ink underline hover:text-volt-deep">0242 704 040</a> or <strong>704</strong>. Useful when the whole vending system is down.</>,
     ],
   },
   {
