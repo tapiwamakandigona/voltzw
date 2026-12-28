@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BoltIcon } from "@/components/icons";
+import TokenDigits from "@/components/TokenDigits";
+import { copyText } from "@/lib/clipboard";
 import { saveLastOrderRef } from "@/components/buy-helpers";
 import { API } from "@/components/payment-mode";
 
@@ -71,12 +73,6 @@ function createOrder(body: { meter: string; phone: string; email: string; curren
   return p;
 }
 
-function formatToken(t: string) {
-  const digits = t.replace(/\D/g, "");
-  return digits.replace(/(\d{4})(?=\d)/g, "$1 ").trim() || t;
-}
-
-
 /** Split "11.03" into whole + cents so the cents — the part that matches the
  *  payment to the meter — can carry visual weight of their own. */
 function splitAmount(n: number): { whole: string; cents: string } {
@@ -104,7 +100,7 @@ export default function SemiAutoPay({ meter, phone, email, currency, amount, onB
   const [status, setStatus] = useState<OrderStatusResp | null>(null);
   const [error, setError] = useState("");
   const [lost, setLost] = useState(false); // poll cap reached or order unknown
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const stopped = useRef(false);
 
   // Create the order once (idempotent via the module-level in-flight guard,
@@ -156,11 +152,9 @@ export default function SemiAutoPay({ meter, phone, email, currency, amount, onB
 
   async function copyToken() {
     if (!status?.token) return;
-    try {
-      await navigator.clipboard.writeText(status.token.replace(/\D/g, ""));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch { /* ignore */ }
+    const ok = await copyText(status.token.replace(/\D/g, ""));
+    setCopyState(ok ? "copied" : "failed");
+    setTimeout(() => setCopyState("idle"), 3000);
   }
 
   if (error) {
@@ -213,9 +207,7 @@ export default function SemiAutoPay({ meter, phone, email, currency, amount, onB
           Token delivered
           <BoltIcon className="ml-1 inline-block h-4 w-4 -translate-y-px align-middle" />
         </p>
-        <p className="mt-4 select-all break-all font-mono text-2xl font-bold tracking-wider sm:text-3xl">
-          {formatToken(status.token)}
-        </p>
+        <TokenDigits token={status.token} />
         {typeof status.units === "number" && status.units > 0 && (
           <p className="mt-3 text-sm text-dim">
             {status.units.toFixed(1)} kWh for meter <span className="font-mono">{meter}</span>
@@ -225,7 +217,7 @@ export default function SemiAutoPay({ meter, phone, email, currency, amount, onB
           onClick={copyToken}
           className="mt-6 rounded-lg bg-ink px-6 py-2.5 font-display font-semibold text-white transition hover:bg-ink/85"
         >
-          {copied ? "Copied ✓" : "Copy token"}
+          {copyState === "copied" ? "Copied ✓" : copyState === "failed" ? "Couldn't copy, type it from above" : "Copy token"}
         </button>
         <p className="mt-4 text-xs text-dim">
           We also sent it by SMS. Enter the 20 digits on your meter keypad.
@@ -280,6 +272,11 @@ export default function SemiAutoPay({ meter, phone, email, currency, amount, onB
           <span className="text-4xl sm:text-5xl">{currency === "USD" ? "$" : "ZWG "}{whole}</span>
           <span className="text-4xl text-volt-deep sm:text-5xl">.{cents}</span>
         </p>
+        {countdown && (
+          <p className="mt-2 text-xs text-dim">
+            Time left to send: <span className="font-mono font-medium text-ink">{countdown}</span> (min:sec)
+          </p>
+        )}
         <p className="mt-2 text-xs leading-relaxed text-dim">
           Pay this exact amount — <span className="font-medium text-ink">including the {currency === "USD" ? `${cents} cents` : `.${cents}`}</span> —
           so we can match your payment to meter <span className="font-mono">{meter}</span>.
@@ -309,15 +306,10 @@ export default function SemiAutoPay({ meter, phone, email, currency, amount, onB
         </p>
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-xs text-dim">
+      <div className="mt-4 text-center text-xs text-dim">
         <span>
-          Order <span className="font-mono font-medium text-ink">{order.orderId}</span>
+          Order <span className="whitespace-nowrap font-mono font-medium text-ink">{order.orderId}</span>
         </span>
-        {countdown && (
-          <span>
-            Amount reserved for <span className="font-mono font-medium text-ink">{countdown}</span>
-          </span>
-        )}
       </div>
 
       <p className="mt-4 text-center text-xs text-dim">

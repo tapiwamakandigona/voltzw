@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BoltIcon } from "@/components/icons";
+import TokenDigits from "@/components/TokenDigits";
+import { copyText } from "@/lib/clipboard";
 import { readLastOrderRef } from "@/components/buy-helpers";
 import { API } from "@/components/payment-mode";
 
@@ -17,11 +19,6 @@ type StatusResp = {
 
 /** Consecutive failed status checks (5 s apart) before we stop and say so. */
 const MAX_STATUS_FAILURES = 4;
-
-function formatToken(t: string) {
-  const digits = t.replace(/\D/g, "");
-  return digits.replace(/(\d{4})(?=\d)/g, "$1 ").trim() || t;
-}
 
 /** Support mailto with the purchase reference prefilled (B11 — same address
  *  as the footer; do not change the email until it has a real mailbox). */
@@ -38,7 +35,7 @@ export default function TokenStatus() {
   const [notFound, setNotFound] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [ref, setRef] = useState<string | null>(null);
   const tries = useRef(0);
   const failures = useRef(0);
@@ -89,11 +86,9 @@ export default function TokenStatus() {
 
   async function copy() {
     if (!state?.token) return;
-    try {
-      await navigator.clipboard.writeText(state.token.replace(/\D/g, ""));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch { /* ignore */ }
+    const ok = await copyText(state.token.replace(/\D/g, ""));
+    setCopyState(ok ? "copied" : "failed");
+    setTimeout(() => setCopyState("idle"), 3000);
   }
 
   if (noRef) {
@@ -175,12 +170,7 @@ export default function TokenStatus() {
           Token delivered
           <BoltIcon className="ml-1 inline-block h-4 w-4 -translate-y-px align-middle" />
         </p>
-        <p className="mt-4 select-all font-mono text-2xl font-bold tracking-wider sm:text-3xl">
-          {/* Groups of four stay whole when the line wraps, as on the meter slip. */}
-          {formatToken(state.token).split(" ").map((group, i) => (
-            <span key={i}>{i > 0 && " "}<span className="whitespace-nowrap">{group}</span></span>
-          ))}
-        </p>
+        <TokenDigits token={state.token} />
         {typeof state.units === "number" && state.units > 0 && (
           <p className="mt-3 text-sm text-dim">
             {state.units.toFixed(1)} kWh for meter <span className="font-mono">{state.meter}</span>
@@ -190,7 +180,7 @@ export default function TokenStatus() {
           onClick={copy}
           className="mt-6 rounded-lg bg-ink px-6 py-2.5 font-display font-semibold text-white transition hover:bg-ink/85"
         >
-          {copied ? "Copied ✓" : "Copy token"}
+          {copyState === "copied" ? "Copied ✓" : copyState === "failed" ? "Couldn't copy, type it from above" : "Copy token"}
         </button>
         <p className="mt-4 text-xs text-dim">
           We also sent it by SMS. Enter the 20 digits on your meter keypad.
