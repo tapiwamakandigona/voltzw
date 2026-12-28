@@ -99,8 +99,8 @@ export default function UnitsIndex() {
           </h1>
           <p className="mt-3 max-w-2xl text-white/70">
             Every common ZESA purchase worked out both ways — money to units and units to money —
-            with the effective price per kWh, because band-stepping means no two purchases cost the
-            same per unit. First purchase of the month, 6% REA levy included, regenerated whenever
+            including the 6% REA levy. The first 50 kWh each month share one rate; higher bands raise
+            the average price. First purchase of the month, regenerated whenever
             ZERA changes the rates. USD amounts use the published reference rate of ≈ {fmt(RATE, 1)}{" "}
             ZWG per US$.
           </p>

@@ -178,8 +178,9 @@ export default async function UnitsPage({ params }: Props) {
               <strong className="text-ink">ZWG {fmt(move.then)}</strong> under the schedule effective{" "}
               {move.thenDate} ({monthLabel(move.thenDate.slice(0, 7))}) — a change of{" "}
               <strong className="text-ink">
+                {/* Small daily moves would round to a meaningless "-0.0%". */}
                 {move.pct >= 0 ? "+" : ""}
-                {fmt(move.pct, 1)}%
+                {fmt(move.pct, Math.abs(move.pct) < 0.1 ? 2 : 1)}%
               </strong>
               , which is why the same note buys a different number of units month to month.{" "}
               <Link href="/zesa-tariffs/history/" className="underline hover:text-volt-deep">
