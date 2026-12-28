@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { UnitPage } from "@/lib/amounts";
 import { AMOUNT_PAGES } from "@/lib/amounts";
-import { TARIFFS, MONTHLY_QUOTA, fmt, costForUnits } from "@/lib/tariff";
+import { TARIFFS, MONTHLY_QUOTA, fmt, costForUnits, fmtChange } from "@/lib/tariff";
 import { APPLIANCES, daysOfQuotaUse, formatDuration, runtimeFor } from "@/lib/appliances";
 import { WhatItRuns } from "@/components/WhatItRuns";
 import { Ad } from "@/components/Ad";
@@ -149,8 +149,7 @@ export function UnitCostPage({ page, others }: { page: UnitPage; others: UnitPag
               <strong className="text-ink">ZWG {fmt(move.then)}</strong> under the schedule effective{" "}
               {move.thenDate} ({monthLabel(move.thenDate.slice(0, 7))}) — a change of{" "}
               <strong className="text-ink">
-                {move.pct >= 0 ? "+" : ""}
-                {fmt(move.pct, 1)}%
+                {fmtChange(move.pct)}
               </strong>
               .{" "}
               <Link href="/zesa-tariffs/history/" className="underline hover:text-volt-deep">

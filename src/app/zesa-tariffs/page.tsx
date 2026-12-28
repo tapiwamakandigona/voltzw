@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TARIFFS, BANDS, bandColor, costForUnits, fmt, zwgToUsd } from "@/lib/tariff";
+import { TARIFFS, BANDS, bandColor, costForUnits, fmt, zwgToUsd, shortBandLabel } from "@/lib/tariff";
 import { UNIT_SLUGS } from "@/lib/amounts";
 import { BulbIcon, WrenchIcon } from "@/components/icons";
 import { FIRST_DATE, HISTORY, monthKeys, monthLabel, monthRange } from "@/lib/history";
@@ -77,28 +77,29 @@ export default function TariffsPage() {
           <table className="w-full text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-line bg-paper text-left text-xs uppercase tracking-wider text-dim">
-                <th className="px-2 py-3 font-medium sm:px-4">Monthly band</th>
-                <th className="px-2 py-3 text-right font-medium sm:px-4">You pay, ZWG/unit</th>
-                <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">≈ US$</th>
-                <th className="px-2 py-3 text-right font-medium sm:px-4">Before levy, ZWG</th>
+                <th className="px-1.5 py-3 font-medium sm:px-4">Units</th>
+                <th className="px-1.5 py-3 text-right font-medium sm:px-4">You pay (ZWG)</th>
+                <th className="whitespace-nowrap px-1.5 py-3 text-right font-medium sm:px-4">≈ US$</th>
+                <th className="px-1.5 py-3 text-right font-medium sm:px-4">Before levy</th>
               </tr>
             </thead>
             <tbody>
               {BANDS.map((b, i) => (
                 <tr key={b.label} className="border-b border-line last:border-0">
-                  <td className="px-2 py-3 font-medium sm:px-4">
+                  <td className="px-1.5 py-3 font-medium sm:px-4">
                     <span className="flex items-center gap-2">
                       <span aria-hidden className="inline-block h-3 w-3 shrink-0 rounded-sm" style={{ background: bandColor(i) }} />
-                      {b.label}
+                      <span className="whitespace-nowrap sm:hidden">{shortBandLabel(b)}</span>
+                      <span className="hidden sm:inline">{b.label}</span>
                     </span>
                     {/* Price bar: band rate as a share of the top rate — makes the 3.2× ladder visible. */}
                     <span aria-hidden className="mt-1.5 ml-5 block h-1 max-w-40 rounded-full bg-paper">
                       <span className="block h-1 rounded-full" style={{ width: `${Math.round((b.inclLevyZwg / BANDS[BANDS.length - 1].inclLevyZwg) * 100)}%`, background: bandColor(i) }} />
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-2 py-3 text-right font-mono sm:px-4 font-semibold">{fmt(b.inclLevyZwg, 4)}</td>
-                  <td className="whitespace-nowrap px-2 py-3 text-right font-mono sm:px-4">${fmt(b.usdApprox)}</td>
-                  <td className="whitespace-nowrap px-2 py-3 text-right font-mono text-dim sm:px-4">{fmt(b.baseZwg, 4)}</td>
+                  <td className="whitespace-nowrap px-1.5 py-3 text-right font-mono sm:px-4 font-semibold">{fmt(b.inclLevyZwg, 4)}</td>
+                  <td className="whitespace-nowrap px-1.5 py-3 text-right font-mono sm:px-4">${fmt(b.usdApprox)}</td>
+                  <td className="whitespace-nowrap px-1.5 py-3 text-right font-mono text-dim sm:px-4">{fmt(b.baseZwg, 4)}</td>
                 </tr>
               ))}
             </tbody>
@@ -106,7 +107,7 @@ export default function TariffsPage() {
         </div>
         </div>
         <p className="mt-3 text-xs text-dim">
-          &ldquo;You pay&rdquo; includes the 6% REA levy. Source: ZERA-approved ZETDC schedule via Zimpricecheck & Magetsi. USD estimates only — you pay in ZWG unless
+          Prices are per unit (kWh), by units bought this month. &ldquo;You pay&rdquo; includes the 6% REA levy. Source: ZERA-approved ZETDC schedule via Zimpricecheck & Magetsi. USD estimates only — you pay in ZWG unless
           using a USD channel. We verify this table against published rates and update it whenever tariffs change.
         </p>
       </section>
