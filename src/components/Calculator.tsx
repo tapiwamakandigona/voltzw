@@ -1,14 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { WhatsAppIcon } from "@/components/icons";
 import {
-  BANDS, bandColor, costForUnits, unitsForAmount, remainingQuota, zwgToUsd, usdToZwg, fmt,
+  BANDS, bandColor, costForUnits, unitsForAmount, remainingQuota, shortBandLabel, zwgToUsd, usdToZwg, fmt,
   MONTHLY_QUOTA, RATE, type BandSlice,
 } from "@/lib/tariff";
 import { BulbIcon } from "@/components/icons";
 import { track } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
+import { parseShareHash, shareUrl } from "@/lib/share-link";
 import TariffStaircase from "@/components/TariffStaircase";
 
 type Mode = "money" | "units";
@@ -42,7 +43,7 @@ function SliceTable({ slices, currency }: { slices: BandSlice[]; currency: Curre
             <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-dim">
               <th className="px-2 py-2 font-medium sm:px-3">Band</th>
               <th className="px-2 py-2 text-right font-medium sm:px-3">Units</th>
-              <th className="px-2 py-2 text-right font-medium sm:px-3">Cost</th>
+              <th className="px-2 py-2 text-right font-medium sm:px-3">Cost ({currency === "ZWG" ? "ZiG" : "US$"})</th>
               <th className="hidden px-2 py-2 text-right font-medium sm:table-cell sm:px-3">{currency === "ZWG" ? "ZWG/unit" : "US$/unit"}</th>
             </tr>
           </thead>
@@ -52,12 +53,13 @@ function SliceTable({ slices, currency }: { slices: BandSlice[]; currency: Curre
                 <td className="px-2 py-2 whitespace-nowrap sm:px-3">
                   <span className="flex items-center gap-2">
                     <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: bandColor(BANDS.findIndex((b) => b.label === s.band.label)) }} />
-                    {s.band.label}
+                    <span className="sm:hidden">{shortBandLabel(s.band)}</span>
+                    <span className="hidden sm:inline">{s.band.label}</span>
                   </span>
                 </td>
                 <td className="px-2 py-2 text-right font-mono sm:px-3">{fmt(s.units, 1)}</td>
                 <td className="px-2 py-2 text-right font-mono whitespace-nowrap sm:px-3">
-                  {currency === "ZWG" ? `ZiG ${fmt(s.costZwg)}` : `US$${fmt(zwgToUsd(s.costZwg))}`}
+                  {fmt(currency === "ZWG" ? s.costZwg : zwgToUsd(s.costZwg))}
                 </td>
                 <td className="hidden px-2 py-2 text-right font-mono whitespace-nowrap sm:table-cell sm:px-3">
                   {currency === "ZWG" ? fmt(s.band.inclLevyZwg, 4) : fmt(zwgToUsd(s.band.inclLevyZwg), 4)}
@@ -79,6 +81,22 @@ export default function Calculator() {
   const [already, setAlready] = useState<string>("0");
 
   const alreadyN = Math.max(0, parseFloat(already) || 0);
+
+  // Open on the numbers in a shared link. Deferred because the page is
+  // statically prerendered and the lint bans synchronous setState in effects.
+  useEffect(() => {
+    const apply = () => {
+      const s = parseShareHash(window.location.hash);
+      if (!s) return;
+      setMode(s.mode);
+      setCurrency(s.currency);
+      (s.mode === "money" ? setAmount : setUnits)(String(s.value));
+      setAlready(String(s.used));
+    };
+    const t = setTimeout(apply, 0);
+    window.addEventListener("hashchange", apply);
+    return () => { clearTimeout(t); window.removeEventListener("hashchange", apply); };
+  }, []);
 
   function switchCurrency(c: Currency) {
     if (c === currency) return;
@@ -142,8 +160,10 @@ export default function Calculator() {
   const shareText = useMemo(() => {
     if (result.error) return "";
     const context = alreadyN > 0 ? ` (after ${fmt(alreadyN, 0)} units already bought this month)` : " (first purchase of the month)";
-    return `ZESA today: ${result.headline} ${result.sub}${context}. Checked on zesa.tapiwa.me`;
-  }, [result, alreadyN]);
+    return `ZESA today: ${result.headline} ${result.sub}${context}. See it band by band: ${shareUrl({
+      mode, currency, value: parseFloat(mode === "money" ? amount : units), used: alreadyN,
+    })}`;
+  }, [result, alreadyN, mode, currency, amount, units]);
 
   // The tip follows the purchase above it: what is left of the quota afterwards.
   const quota = useMemo(() => remainingQuota(alreadyN + result.purchased), [alreadyN, result.purchased]);
@@ -169,7 +189,7 @@ export default function Calculator() {
             type="button"
             aria-pressed={mode === "money"}
             onClick={() => setDirection("money")}
-            className={`min-h-11 whitespace-nowrap rounded-md px-4 py-2 transition sm:px-5 ${mode === "money" ? "bg-ink text-white shadow-sm" : "text-dim hover:text-ink"}`}
+            className={`min-h-11 whitespace-nowrap rounded-md px-1 py-2 text-[13px] transition min-[360px]:px-4 min-[360px]:text-sm sm:px-5 ${mode === "money" ? "bg-ink text-white shadow-sm" : "text-dim hover:text-ink"}`}
           >
             Money → Units
           </button>
@@ -177,7 +197,7 @@ export default function Calculator() {
             type="button"
             aria-pressed={mode === "units"}
             onClick={() => setDirection("units")}
-            className={`min-h-11 whitespace-nowrap rounded-md px-4 py-2 transition sm:px-5 ${mode === "units" ? "bg-ink text-white shadow-sm" : "text-dim hover:text-ink"}`}
+            className={`min-h-11 whitespace-nowrap rounded-md px-1 py-2 text-[13px] transition min-[360px]:px-4 min-[360px]:text-sm sm:px-5 ${mode === "units" ? "bg-ink text-white shadow-sm" : "text-dim hover:text-ink"}`}
           >
             Units → Money
           </button>

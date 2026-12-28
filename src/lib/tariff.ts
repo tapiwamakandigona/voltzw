@@ -115,3 +115,14 @@ export function usdToZwg(usd: number): number {
 export function bandColor(index: number): string {
   return `var(--band-${Math.min(index + 1, 6)})`;
 }
+
+/** Compact band name for narrow tables: "1–50", "51–100", "400+". */
+export function shortBandLabel(band: Pick<Band, "from" | "to">): string {
+  return band.to === null ? `${band.from - 1}+` : `${band.from}–${band.to}`;
+}
+
+/** Signed percentage change. Small daily moves get a second decimal so they
+ *  don't collapse into a meaningless "-0.0%". */
+export function fmtChange(pct: number): string {
+  return `${pct >= 0 ? "+" : ""}${fmt(pct, Math.abs(pct) < 0.1 ? 2 : 1)}%`;
+}

@@ -52,7 +52,7 @@ export default function UnitsIndex() {
       <h2 className="font-display text-xl font-bold">{heading}</h2>
       <p className="mt-2 text-sm text-dim">{note}</p>
       <div className="scroll-hint mt-4 rounded-2xl border border-line bg-card shadow-sm">
-        <div tabIndex={0} role="region" aria-label="Money to units table (scrolls sideways)" className="overflow-x-auto rounded-2xl">
+        <div tabIndex={0} role="region" aria-label={`Money to units table, ${heading} (scrolls sideways)`} className="overflow-x-auto rounded-2xl">
           <table className="w-full text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-line bg-paper text-left text-xs uppercase tracking-wider text-dim">
@@ -140,7 +140,7 @@ export default function UnitsIndex() {
                   <th className="px-2 py-3 text-right font-medium sm:px-4">Cost (ZWG)</th>
                   <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">≈ USD</th>
                   <th className="hidden whitespace-nowrap px-2 py-3 text-right font-medium sm:table-cell sm:px-4">ZWG / kWh</th>
-                  <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">% of quota</th>
+                  <th className="whitespace-nowrap px-2 py-3 text-right font-medium sm:px-4">Quota</th>
                 </tr>
               </thead>
               <tbody>
