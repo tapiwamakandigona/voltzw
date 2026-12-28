@@ -175,8 +175,11 @@ export default function TokenStatus() {
           Token delivered
           <BoltIcon className="ml-1 inline-block h-4 w-4 -translate-y-px align-middle" />
         </p>
-        <p className="mt-4 select-all break-all font-mono text-2xl font-bold tracking-wider sm:text-3xl">
-          {formatToken(state.token)}
+        <p className="mt-4 select-all font-mono text-2xl font-bold tracking-wider sm:text-3xl">
+          {/* Groups of four stay whole when the line wraps, as on the meter slip. */}
+          {formatToken(state.token).split(" ").map((group, i) => (
+            <span key={i}>{i > 0 && " "}<span className="whitespace-nowrap">{group}</span></span>
+          ))}
         </p>
         {typeof state.units === "number" && state.units > 0 && (
           <p className="mt-3 text-sm text-dim">
@@ -202,8 +205,14 @@ export default function TokenStatus() {
         <p className="font-display text-lg font-semibold">Payment received — token delayed</p>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-dim">
           Your payment went through but ZETDC&apos;s vending platform didn&apos;t issue the token
-          immediately. This usually resolves within minutes — we&apos;re on it and you&apos;ll get the
-          token by SMS. Nothing else to do, and your money is safe.
+          immediately. Do not pay again. The token will be sent by SMS once it is issued.
+        </p>
+        {ref && <p className="mt-3 break-all font-mono text-sm">Reference: {ref}</p>}
+        <p className="mt-3 text-sm">
+          Still waiting?{" "}
+          <a href={supportHref(ref)} className="font-medium text-volt-deep underline">
+            Contact support with this reference
+          </a>
         </p>
       </div>
     );
@@ -227,8 +236,9 @@ export default function TokenStatus() {
         {status === "processing" ? "Generating your token…" : "Waiting for payment confirmation…"}
       </p>
       <p className="mt-2 text-sm text-dim">
-        This page updates automatically — hang tight, it usually takes under a minute.
+        This page updates automatically. If you already paid, do not pay again.
       </p>
+      {ref && <p className="mt-3 break-all font-mono text-xs text-dim">Reference: {ref}</p>}
     </div>
   );
 }
